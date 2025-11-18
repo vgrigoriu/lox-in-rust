@@ -1,9 +1,10 @@
-use OpCode::OpReturn;
+use OpCode::*;
 
 #[derive(Copy, Clone)]
 #[repr(u8)]
 pub enum OpCode {
-    OpReturn,
+    Constant,
+    Return,
 }
 
 impl OpCode {
@@ -16,7 +17,8 @@ impl TryFrom<u8> for OpCode {
     type Error = ();
     fn try_from(value: u8) -> Result<Self, Self::Error> {
         match value {
-            0 => Ok(OpReturn),
+            0 => Ok(Constant),
+            1 => Ok(Return),
             _ => Err(())
         }
     }
