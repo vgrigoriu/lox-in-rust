@@ -19,7 +19,7 @@ impl TryFrom<u8> for OpCode {
         match value {
             0 => Ok(Constant),
             1 => Ok(Return),
-            _ => Err(())
+            _ => Err(()),
         }
     }
 }

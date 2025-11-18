@@ -17,12 +17,12 @@ impl Display for Value {
 }
 
 pub struct ValueArray {
-    values: Vec<Value>
+    values: Vec<Value>,
 }
 
 impl ValueArray {
     pub fn new() -> ValueArray {
-        ValueArray { values: vec!() }
+        ValueArray { values: vec![] }
     }
 
     pub fn len(&self) -> u8 {

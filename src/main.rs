@@ -1,5 +1,5 @@
-use opcode::OpCode;
 use chunk::Chunk;
+use opcode::OpCode;
 
 mod chunk;
 mod opcode;

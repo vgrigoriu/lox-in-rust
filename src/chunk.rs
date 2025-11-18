@@ -5,14 +5,14 @@ use crate::value::ValueArray;
 
 pub struct Chunk {
     code: Vec<u8>,
-    constants: ValueArray
+    constants: ValueArray,
 }
 
 impl Chunk {
     pub fn new() -> Chunk {
         Chunk {
-            code: vec!(),
-            constants: ValueArray::new()
+            code: vec![],
+            constants: ValueArray::new(),
         }
     }
 
