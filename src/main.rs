@@ -1,11 +1,11 @@
-use chunk::OpCode;
+use opcode::OpCode;
 use chunk::Chunk;
 
 mod chunk;
+mod opcode;
 
 fn main() {
-    println!("{:?}", OpCode::OpReturn);
-
-    let c = Chunk::new();
-    println!("{}/{}", c.count(), c.capacity());
+    let mut c = Chunk::new();
+    c.write_op_code(OpCode::OpReturn);
+    c.disassemble("test chunk");
 }
