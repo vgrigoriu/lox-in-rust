@@ -1,3 +1,4 @@
+use crate::lines::Lines;
 use crate::opcode::OpCode;
 use crate::opcode::OpCode::*;
 use crate::value::Value;
@@ -6,6 +7,7 @@ use crate::value::ValueArray;
 pub struct Chunk {
     code: Vec<u8>,
     constants: ValueArray,
+    lines: Lines,
 }
 
 impl Chunk {
@@ -13,6 +15,7 @@ impl Chunk {
         Chunk {
             code: vec![],
             constants: ValueArray::new(),
+            lines: Lines::new(),
         }
     }
 
@@ -20,12 +23,13 @@ impl Chunk {
         self.code.len()
     }
 
-    pub fn write_op_code(&mut self, op_code: OpCode) {
-        self.write_byte(op_code.byte());
+    pub fn write_op_code(&mut self, op_code: OpCode, line: usize) {
+        self.write_byte(op_code.byte(), line);
     }
 
-    pub fn write_byte(&mut self, byte: u8) {
+    pub fn write_byte(&mut self, byte: u8, line: usize) {
         self.code.push(byte);
+        self.lines.add(line);
     }
 
     pub fn add_constant(&mut self, value: Value) -> u8 {
@@ -44,6 +48,12 @@ impl Chunk {
 
     fn disassemble_instruction(&self, offset: usize) -> usize {
         print!("{:04} ", offset);
+
+        if offset > 0 && self.lines[offset] == self.lines[offset - 1] {
+            print!("   | ")
+        } else {
+            print!("{:4} ", self.lines[offset])
+        }
 
         if let Ok(instruction) = self.code[offset].try_into() {
             match instruction {
