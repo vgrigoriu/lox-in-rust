@@ -4,6 +4,7 @@ use OpCode::*;
 #[repr(u8)]
 pub enum OpCode {
     Constant,
+    ConstantLong,
     Return,
 }
 
@@ -18,7 +19,8 @@ impl TryFrom<u8> for OpCode {
     fn try_from(value: u8) -> Result<Self, Self::Error> {
         match value {
             0 => Ok(Constant),
-            1 => Ok(Return),
+            1 => Ok(ConstantLong),
+            2 => Ok(Return),
             _ => Err(()),
         }
     }

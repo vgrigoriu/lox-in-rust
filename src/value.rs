@@ -25,8 +25,8 @@ impl ValueArray {
         ValueArray { values: vec![] }
     }
 
-    pub fn len(&self) -> u8 {
-        self.values.len().try_into().unwrap()
+    pub fn len(&self) -> usize {
+        self.values.len()
     }
 
     pub fn write(&mut self, value: Value) {

@@ -27,12 +27,22 @@ impl Chunk {
         self.write_byte(op_code.byte(), line);
     }
 
-    pub fn write_byte(&mut self, byte: u8, line: usize) {
+    pub fn write_constant(&mut self, value: Value, line: usize) {
+        let constants_offset = self.add_constant(value);
+        if constants_offset <= u8::MAX.into() {
+            println!("writing constants_offset: {}", constants_offset);
+            self.write_op_code(Constant, line);
+            self.write_byte(constants_offset.try_into().unwrap(), line);
+        }
+    }
+
+    fn write_byte(&mut self, byte: u8, line: usize) {
+        println!("writing byte {}", byte);
         self.code.push(byte);
         self.lines.add(line);
     }
 
-    pub fn add_constant(&mut self, value: Value) -> u8 {
+    fn add_constant(&mut self, value: Value) -> usize {
         self.constants.write(value);
         self.constants.len() - 1
     }
@@ -58,6 +68,7 @@ impl Chunk {
         if let Ok(instruction) = self.code[offset].try_into() {
             match instruction {
                 Constant => self.constant_instruction("OP_CONSTANT", offset),
+                ConstantLong => panic!(),
                 Return => Self::simple_instruction("OP_RETURN", offset),
             }
         } else {
