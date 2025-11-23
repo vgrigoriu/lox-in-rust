@@ -8,7 +8,9 @@ mod value;
 
 fn main() {
     let mut c = Chunk::new();
-    c.write_constant(1.2.into(), 123);
+    for l in 0_u16..1024 {
+        c.write_constant((f64::from(l) / 100_f64).into(), (l / 4).into());
+    }
     c.write_op_code(OpCode::Return, 123);
     c.disassemble("test chunk");
 }

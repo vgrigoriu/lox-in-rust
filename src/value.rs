@@ -41,3 +41,11 @@ impl Index<u8> for ValueArray {
         &self.values[index as usize]
     }
 }
+
+impl Index<usize> for ValueArray {
+    type Output = Value;
+
+    fn index(&self, index: usize) -> &Value {
+        &self.values[index]
+    }
+}
